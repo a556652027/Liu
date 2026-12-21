@@ -1,6 +1,18 @@
 import type { NextConfig } from "next";
 
+/**
+ * 開發時允許同一區網的手機／平板連線（例如 http://172.16.x.x:3000）。
+ * 沒列入的位址，Next.js 會擋掉開發用的即時更新連線，手機頁面會每隔約 40 秒整頁重新載入，
+ * 造成表單內容消失、選單關閉等狀況。只影響 next dev，正式環境不受影響。
+ */
+const privateLanOrigins = [
+  "10.*.*.*",
+  "192.168.*.*",
+  ...Array.from({ length: 16 }, (_, i) => `172.${16 + i}.*.*`),
+];
+
 const nextConfig: NextConfig = {
+  allowedDevOrigins: privateLanOrigins,
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [75],
