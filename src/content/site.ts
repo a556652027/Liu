@@ -15,11 +15,10 @@ export const site = {
     "亞鉅工程有限公司承接鋁格柵、鋁包板、白鐵欄杆、玻璃欄杆、採光罩、廠房夾層、彩色浪板與金屬加工等建築金屬工程。",
 
   /*
-   * 以下標註「登記資料」之欄位取自公開商工登記資訊（2026-12 網路查詢）：
-   *   來源：TechNews 科技新報公司資料頁（第三方彙整，非官方）
-   *   https://info.technews.tw/company/00038473
-   * 尚未能於經濟部商工登記公示資料查詢系統（findbiz.nat.gov.tw）直接核對，
-   * 上線前請業主確認。
+   * 以下標註「登記資料」之欄位已於 2026-12-21 依經濟部商工登記公示資料核對：
+   *   https://findbiz.nat.gov.tw/fts/company/00038473
+   *   （登記現況：核准設立；最後核准變更日期：民國 115 年 03 月 13 日）
+   * 公司登記地址不一定是實際營業或工廠地址，上線前仍請業主確認。
    * 網路上查無公司官網、電話、Email 或社群帳號，相關欄位維持 null。
    */
   contact: {
@@ -27,17 +26,19 @@ export const site = {
     fax: null as string | null,
     email: null as string | null,
     /** 登記資料：公司所在地 */
-    address: "新北市新莊區五權一路1號8樓之1" as string | null,
+    address: "新北市樹林區三俊街255巷2弄5號" as string | null,
     workshopAddress: null as string | null,
     hours: null as string | null,
     line: null as string | null,
   },
 
   company: {
-    /** 登記資料：核准設立日期 2024-08-21 */
+    /** 登記資料：核准設立日期 民國 113 年 08 月 21 日（2024-08-21） */
     founded: "2024 年 8 月" as string | null,
     /** 登記資料：統一編號 */
     taxId: "00038473" as string | null,
+    /** 登記資料：資本總額 5,000,000 元 */
+    capital: "新臺幣 500 萬元" as string | null,
     workshopArea: null as string | null,
     mainEquipment: null as string | null,
   },
