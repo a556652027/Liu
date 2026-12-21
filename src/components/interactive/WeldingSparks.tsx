@@ -3,7 +3,8 @@
 import { useEffect, useRef } from "react";
 
 /**
- * 焊接火花：捲動時在右側捲軸滑塊旁噴出火花，並在滑塊位置亮起一團焊接火光。
+ * 焊接火花：頁面捲軸已隱藏，捲動時在右側邊緣對應捲動進度的位置噴出火花，
+ * 並亮起一團焊接火光，兼作捲動位置提示。
  * - 只在捲動時運作，停下後粒子燒完即停止繪圖（不常駐 requestAnimationFrame）。
  * - 純裝飾：pointer-events: none、aria-hidden，不攔截捲動，不影響 GSAP。
  * - prefers-reduced-motion 或高對比（forced-colors）時完全不啟用。

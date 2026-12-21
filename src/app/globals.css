@@ -62,74 +62,16 @@
 }
 
 /* ------------------------------------------------------------------
-   Welding-arc scrollbar（電銲光捲軸）
-   滑塊中心為藍白色電弧，向兩側漸變為橘色熔光；滑過或拖曳時更亮。
-   只改外觀，不攔截捲動，不影響 GSAP / ScrollTrigger。
+   隱藏頁面捲軸：捲動位置改由右側的焊接火花特效（WeldingSparks）呈現。
+   仍可用滾輪、觸控、鍵盤捲動。高對比（forced-colors）模式保留系統捲軸，
+   因為火花特效在該模式下不會顯示。
    ------------------------------------------------------------------ */
-/* Chrome / Edge / Safari：可用漸層與內發光。
-   注意：不可在同一元素設定 scrollbar-color / scrollbar-width，
-   否則 Chrome 121+ 會改用標準屬性而忽略以下樣式。 */
-html::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-html::-webkit-scrollbar-track {
-  background: linear-gradient(90deg, #161817, #232624 50%, #161817);
-}
-html::-webkit-scrollbar-thumb {
-  border-radius: 10px;
-  background: linear-gradient(
-    90deg,
-    #c2410c 0%,
-    #ff8a3d 18%,
-    #ffe2b0 34%,
-    #f4fbff 50%,
-    #ffe2b0 66%,
-    #ff8a3d 82%,
-    #c2410c 100%
-  );
-  box-shadow:
-    inset 0 0 3px rgb(255 255 255 / 0.85),
-    inset 0 0 8px rgb(120 190 255 / 0.75);
-}
-html::-webkit-scrollbar-thumb:hover,
-html::-webkit-scrollbar-thumb:active {
-  background: linear-gradient(
-    90deg,
-    #ea580c 0%,
-    #ffb070 16%,
-    #fff3dc 32%,
-    #ffffff 50%,
-    #fff3dc 68%,
-    #ffb070 84%,
-    #ea580c 100%
-  );
-  box-shadow:
-    inset 0 0 4px rgb(255 255 255 / 1),
-    inset 0 0 10px rgb(140 205 255 / 0.95);
-}
-html::-webkit-scrollbar-corner {
-  background: #161817;
-}
-
-/* Windows 高對比（forced-colors）：漸層會被移除而讓滑塊消失，改用系統色確保可見 */
-@media (forced-colors: active) {
-  html::-webkit-scrollbar-track,
-  html::-webkit-scrollbar-corner {
-    background: Canvas;
-  }
-  html::-webkit-scrollbar-thumb,
-  html::-webkit-scrollbar-thumb:hover,
-  html::-webkit-scrollbar-thumb:active {
-    background: CanvasText;
-    box-shadow: none;
-  }
-}
-
-/* Firefox：只支援單色，以橘色熔光滑塊 + 深色軌道呈現 */
-@supports not selector(::-webkit-scrollbar) {
+@media not (forced-colors: active) {
   html {
-    scrollbar-color: #ff8a3d #1b1d1c;
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar {
+    display: none;
   }
 }
 
