@@ -4,8 +4,10 @@
    Design tokens
    ------------------------------------------------------------------ */
 @theme inline {
-  --font-sans: var(--font-inter), var(--font-noto-tc), "Helvetica Neue", Helvetica, Arial, "PingFang TC",
+  --font-sans: var(--font-plex-sans), var(--font-noto-tc), "Helvetica Neue", Helvetica, Arial, "PingFang TC",
     "Microsoft JhengHei", sans-serif;
+  --font-display: var(--font-barlow), var(--font-noto-tc), "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-mono: var(--font-plex-mono), var(--font-noto-tc), ui-monospace, "Microsoft JhengHei", monospace;
 }
 
 @theme {
@@ -101,17 +103,19 @@
 
 /* 小型標籤（區塊編號、欄位名稱） */
 @utility label {
+  font-family: var(--font-mono);
   font-size: 0.8125rem;
   line-height: 1.4;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: var(--color-mute);
 }
 
-/* 英文大標 */
+/* 首頁大標（中文為主，英數用窄體） */
 @utility display {
-  font-weight: 600;
-  letter-spacing: -0.045em;
-  line-height: 0.86;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.14;
 }
 
 /* 中文區塊標題 */

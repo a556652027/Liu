@@ -35,7 +35,7 @@ export function ServiceIndex({ items }: { items: { slug: string; zh: string }[] 
   return (
     <nav aria-label="服務項目索引" className="sticky top-16 z-30 border-y border-line bg-paper/95 backdrop-blur-[6px] lg:top-[76px]">
       <ul ref={listRef} className="frame flex gap-7 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {items.map((item, i) => (
+        {items.map((item) => (
           <li key={item.slug} data-slug={item.slug} className="shrink-0">
             <a
               href={`#${item.slug}`}
@@ -45,7 +45,6 @@ export function ServiceIndex({ items }: { items: { slug: string; zh: string }[] 
                 active === item.slug ? "text-ink" : "text-mute hover:text-ink",
               )}
             >
-              <span className="tabular text-[0.6875rem] text-mute">{String(i + 1).padStart(2, "0")}</span>
               {item.zh}
               <span
                 aria-hidden

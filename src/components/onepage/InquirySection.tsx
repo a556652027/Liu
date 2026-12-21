@@ -16,7 +16,7 @@ export function InquirySection({ initialType }: { initialType?: string }) {
     <div id="contact" className="frame pt-28 pb-24 md:pt-36 md:pb-32 lg:pt-44 lg:pb-40">
       <div className="grid-12 gap-y-16">
         <aside className="col-span-12 lg:col-span-4">
-          <SectionLabel index="C">Contact</SectionLabel>
+          <SectionLabel>Contact</SectionLabel>
           <h2 className="mt-8 text-[clamp(2.5rem,1.6rem+4.2vw,5.5rem)] leading-[1.1] font-medium tracking-[0.02em]">工程詢價</h2>
           <p className="lead mt-6 max-w-md">填寫下方表單，或直接來電與我們聯繫。</p>
 
@@ -39,17 +39,16 @@ export function InquirySection({ initialType }: { initialType?: string }) {
 
           <div className="mt-14">
             <h2 className="label mb-4">詢價前可準備的資料</h2>
-            <ol className="space-y-5">
-              {checklist.map(([t, d], i) => (
-                <li key={t} className="grid grid-cols-[2rem_1fr] text-[0.875rem]">
-                  <span className="tabular text-mute">{String(i + 1).padStart(2, "0")}</span>
+            <ul className="space-y-5">
+              {checklist.map(([t, d]) => (
+                <li key={t} className="border-l border-line-strong pl-4 text-[0.875rem]">
                   <span>
                     <span className="block font-medium">{t}</span>
                     <span className="mt-1 block leading-[1.8] text-mute-strong">{d}</span>
                   </span>
                 </li>
               ))}
-            </ol>
+            </ul>
           </div>
         </aside>
 

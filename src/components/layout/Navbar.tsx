@@ -155,7 +155,6 @@ export function Navbar() {
             <li className="border-b border-line">
               <MenuLink
                 href="/"
-                n="00"
                 zh="首頁"
                 en="Home"
                 open={open}
@@ -168,7 +167,6 @@ export function Navbar() {
               <li key={item.href} className="border-b border-line">
                 <MenuLink
                   href={item.href}
-                  n={String(i + 1).padStart(2, "0")}
                   zh={item.zh}
                   en={item.en}
                   open={open}
@@ -206,7 +204,6 @@ export function Navbar() {
 
 function MenuLink({
   href,
-  n,
   zh,
   en,
   open,
@@ -215,7 +212,6 @@ function MenuLink({
   onNavigate,
 }: {
   href: string;
-  n: string;
   zh: string;
   en: string;
   open: boolean;
@@ -234,7 +230,6 @@ function MenuLink({
       )}
       style={{ transitionDelay: open ? `${delay + 80}ms` : "0ms" }}
     >
-      <span className="tabular w-6 text-[0.8125rem] text-mute">{n}</span>
       <span className={cn("text-[1.875rem] font-medium tracking-[0.06em]", active && "text-accent")}>{zh}</span>
       <span className="ml-auto text-[0.8125rem] tracking-[0.08em] text-mute">{en}</span>
     </Link>

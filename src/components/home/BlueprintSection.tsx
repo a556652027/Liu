@@ -6,7 +6,7 @@ export function BlueprintSection() {
     <section className="bg-graphite py-24 text-paper md:py-32 lg:py-40">
       <div className="frame">
         <div className="grid-12 gap-y-6">
-          <SectionLabel index="03" inverse className="col-span-12 lg:col-span-3 lg:pt-3">
+          <SectionLabel inverse className="col-span-12 lg:col-span-3 lg:pt-3">
             從圖面到現場
           </SectionLabel>
           <h2 className="heading col-span-12 lg:col-span-5">

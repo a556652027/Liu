@@ -11,13 +11,11 @@ import { cn } from "@/lib/cn";
  *  - portrait：窄直幅圖 + 寬文字欄
  */
 export function ServiceBlock({ service, index }: { service: Service; index: number }) {
-  const n = String(index + 1).padStart(2, "0");
   const flip = index % 2 === 1;
 
   const title = (
     <div>
-      <p className="tabular label">{n}</p>
-      <h2 className="mt-4 text-[clamp(2rem,1.4rem+2.4vw,3.5rem)] leading-[1.15] font-medium tracking-[0.04em]">{service.zh}</h2>
+      <h2 className="text-[clamp(2rem,1.4rem+2.4vw,3.5rem)] leading-[1.15] font-medium tracking-[0.04em]">{service.zh}</h2>
       <p className="mt-2 text-[0.9375rem] tracking-[0.01em] text-mute">{service.en}</p>
     </div>
   );

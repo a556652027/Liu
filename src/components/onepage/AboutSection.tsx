@@ -10,17 +10,14 @@ import { services } from "@/content/services";
 
 const principles = [
   {
-    n: "01",
     title: "圖面先行",
     text: "加工前確認尺寸、材料、介面與收邊方式。問題在圖面上解決，比在現場修改更省時，也更精準。",
   },
   {
-    n: "02",
     title: "加工與施工銜接",
     text: "以金屬加工技術支援現場施工。構件在廠內完成裁切、焊接與預組，現場專注於定位與安裝。",
   },
   {
-    n: "03",
     title: "完成面負責",
     text: "金屬構件長期暴露於建築外部與使用者手邊。固定、水平、收邊與表面狀況，於完工前逐項檢查。",
   },
@@ -32,7 +29,6 @@ export function AboutSection() {
     <div id="about">
       <PageHeader
         as="h2"
-        index="A"
         en="About"
         title={
           <>
@@ -61,7 +57,7 @@ export function AboutSection() {
       {/* 公司介紹：雜誌式雙欄 + 側欄資料表 */}
       <section className="frame py-24 md:py-32 lg:py-40">
         <div className="grid-12 gap-y-12">
-          <SectionLabel index="01" className="col-span-12 lg:col-span-3 lg:pt-2">
+          <SectionLabel className="col-span-12 lg:col-span-3 lg:pt-2">
             公司介紹
           </SectionLabel>
 
@@ -109,7 +105,7 @@ export function AboutSection() {
       <section className="bg-graphite py-24 text-paper md:py-32 lg:py-40">
         <div className="frame">
           <div className="grid-12 gap-y-6">
-            <SectionLabel index="02" inverse className="col-span-12 lg:col-span-3 lg:pt-3">
+            <SectionLabel inverse className="col-span-12 lg:col-span-3 lg:pt-3">
               企業理念
             </SectionLabel>
             <h2 className="heading col-span-12 lg:col-span-7">
@@ -119,19 +115,18 @@ export function AboutSection() {
             </h2>
           </div>
 
-          <ol className="mt-16 border-t border-line-inverse lg:mt-24">
+          <ul className="mt-16 border-t border-line-inverse lg:mt-24">
             {principles.map((p) => (
-              <li key={p.n} className="grid-12 gap-y-4 border-b border-line-inverse py-10 md:py-12">
-                <span className="tabular col-span-2 text-[0.8125rem] text-paper/50 lg:col-span-3">{p.n}</span>
-                <h3 className="col-span-10 text-[clamp(1.5rem,1.2rem+1.2vw,2.25rem)] font-medium tracking-[0.04em] lg:col-span-4">
+              <li key={p.title} className="grid-12 gap-y-4 border-b border-line-inverse py-10 md:py-12">
+                <h3 className="col-span-12 text-[clamp(1.5rem,1.2rem+1.2vw,2.25rem)] font-medium tracking-[0.04em] lg:col-span-4 lg:col-start-4">
                   {p.title}
                 </h3>
-                <p className="col-span-10 col-start-3 text-[0.9375rem] leading-[1.9] text-paper/65 lg:col-span-5 lg:col-start-8">
+                <p className="col-span-12 text-[0.9375rem] leading-[1.9] text-paper/65 lg:col-span-5 lg:col-start-8">
                   {p.text}
                 </p>
               </li>
             ))}
-          </ol>
+          </ul>
           <p className="mt-6 text-[0.75rem] tracking-[0.04em] text-paper/40">理念文字為初稿，待業主確認。</p>
         </div>
       </section>
@@ -140,7 +135,7 @@ export function AboutSection() {
       <section className="frame py-24 md:py-32 lg:py-40">
         <div className="grid-12 gap-y-12">
           <div className="col-span-12 lg:col-span-3">
-            <SectionLabel index="03">業務能力</SectionLabel>
+            <SectionLabel >業務能力</SectionLabel>
           </div>
           <div className="col-span-12 lg:col-span-9">
             <h2 className="heading max-w-2xl">
@@ -152,9 +147,8 @@ export function AboutSection() {
               <div>
                 <p className="label mb-4">工程類別</p>
                 <ul className="border-t border-line-strong">
-                  {services.map((s, i) => (
-                    <li key={s.slug} className="grid grid-cols-[2rem_1fr_auto] items-baseline gap-x-3 border-b border-line py-4">
-                      <span className="tabular text-[0.75rem] text-mute">{String(i + 1).padStart(2, "0")}</span>
+                  {services.map((s) => (
+                    <li key={s.slug} className="grid grid-cols-[1fr_auto] items-baseline gap-x-3 border-b border-line py-4">
                       <span className="text-[1.0625rem] font-medium tracking-[0.04em]">{s.zh}</span>
                       <span className="text-[0.8125rem] text-mute">{s.en}</span>
                     </li>
@@ -188,7 +182,7 @@ export function AboutSection() {
         <div className="frame grid-12 gap-y-14">
           <div className="col-span-12 lg:col-span-5">
             <div className="lg:sticky lg:top-32">
-              <SectionLabel index="04">加工與施工流程</SectionLabel>
+              <SectionLabel >加工與施工流程</SectionLabel>
               <h2 className="heading mt-6">六個階段</h2>
               <Reveal tone="stone" className="mt-10 hidden lg:block">
                 <Photo id="fabWelder" sizes="36vw" className="aspect-[4/3]" />
@@ -205,7 +199,7 @@ export function AboutSection() {
       {/* 廠房環境 */}
       <section className="frame py-24 md:py-32 lg:py-40">
         <div className="grid-12 gap-y-10">
-          <SectionLabel index="05" className="col-span-12 lg:col-span-3 lg:pt-3">
+          <SectionLabel className="col-span-12 lg:col-span-3 lg:pt-3">
             廠房環境
           </SectionLabel>
           <div className="col-span-12 lg:col-span-6">

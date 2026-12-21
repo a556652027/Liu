@@ -3,9 +3,9 @@ import { ArrowLink } from "@/components/ui/ArrowLink";
 import { site } from "@/content/site";
 
 /**
- * Hero：大字標題錯位排列，照片向右出血。
- * 桌面：標題兩行（第二行右移），下方左側文字、右側大圖。
- * 手機：標題三行，圖片改為 4:5 直式比例。
+ * Hero：直接講本業的中文大標（做什麼＋做到哪），兩行錯位排列，照片向右出血。
+ * 桌面：第二行右移，下方左側文字、右側大圖。
+ * 手機：字級隨畫面寬縮放，圖片改為 4:5 直式比例。
  */
 export function Hero() {
   return (
@@ -16,17 +16,15 @@ export function Hero() {
           <span className="hidden sm:inline">{site.nameEn}</span>
         </div>
 
-        <h1 className="display mt-8 text-[min(15.5vw,7rem)] md:mt-10 md:text-[min(12.5vw,9.5rem)] lg:mt-12 lg:text-[min(10.8vw,13rem)]">
-          <span className="block lg:inline">FORM </span>
-          <span className="block lg:inline">MEETS</span>
-          <span className="block lg:pl-[30%]">FUNCTION.</span>
+        <h1 className="display mt-8 text-[min(8.6vw,8.5rem)] md:mt-10 lg:mt-12">
+          <span className="block">鋁格柵・欄杆・採光罩</span>
+          <span className="block text-mute-strong lg:pl-[12%]">從加工到現場安裝。</span>
         </h1>
 
         <div className="mt-10 grid-12 gap-y-10 md:mt-14 lg:mt-12">
           <div className="col-span-12 flex flex-col justify-end md:col-span-5 lg:col-span-4 lg:pb-2">
-            <p className="text-[1.25rem] leading-[1.35] font-medium tracking-[-0.01em] md:text-[1.4rem]">
-              Architectural Metalwork
-              <br />& Engineering Solutions.
+            <p className="text-[1.25rem] leading-[1.5] font-medium tracking-[0.04em] md:text-[1.4rem]">
+              新北樹林・建築金屬工程
             </p>
             <p className="mt-5 max-w-[26rem] text-[0.9375rem] leading-[1.9] text-mute-strong">
               鋁格柵、鋁包板、白鐵與玻璃欄杆、採光罩、廠房夾層及金屬加工——從圖面確認、加工製作到現場安裝。

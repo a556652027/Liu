@@ -9,7 +9,7 @@ export function PageHeader({
   aside,
   as: Heading = "h1",
 }: {
-  index: string;
+  index?: string;
   en: string;
   title: React.ReactNode;
   lead?: React.ReactNode;

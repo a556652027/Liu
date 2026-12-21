@@ -8,7 +8,6 @@ export function ProjectsSection() {
     <div id="projects">
       <PageHeader
         as="h2"
-        index="P"
         en="Projects"
         title="工程實績"
         lead="依工程類型瀏覽案例。每個案例包含工程名稱、類型、施工地點、照片、工程說明與施工細節。"

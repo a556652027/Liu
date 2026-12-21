@@ -11,7 +11,6 @@ export function ServicesSection() {
     <div id="services">
       <PageHeader
         as="h2"
-        index="S"
         en="Services"
         title="服務項目"
         lead="八類建築金屬工程。每一項都從現場丈量與圖面確認開始，經過廠內加工組裝，再到現場安裝與檢查。"
