@@ -63,8 +63,8 @@ export const businessScope = [
 ] as const;
 
 export const navigation = [
-  { href: "/about", zh: "關於亞鉅", en: "About" },
-  { href: "/services", zh: "服務項目", en: "Services" },
-  { href: "/projects", zh: "工程實績", en: "Projects" },
-  { href: "/contact", zh: "聯絡我們", en: "Contact" },
+  { id: "about", href: "/#about", zh: "關於亞鉅", en: "About" },
+  { id: "services", href: "/#services", zh: "服務項目", en: "Services" },
+  { id: "projects", href: "/#projects", zh: "工程實績", en: "Projects" },
+  { id: "contact", href: "/#contact", zh: "聯絡我們", en: "Contact" },
 ] as const;

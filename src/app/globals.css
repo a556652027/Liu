@@ -205,7 +205,8 @@
 }
 .link-line:hover,
 .link-line:focus-visible,
-.link-line[aria-current="page"] {
+.link-line[aria-current="page"],
+.link-line[aria-current="location"] {
   background-size: 100% 1px;
 }
 

@@ -36,7 +36,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<Pa
     <article>
       <header className="frame pt-24 md:pt-32 lg:pt-40">
         <Link
-          href="/projects"
+          href="/#projects"
           className="group inline-flex items-center gap-2 text-[0.8125rem] tracking-[0.06em] text-mute transition-colors hover:text-ink"
         >
           <ArrowLeft aria-hidden strokeWidth={1.5} className="size-4 transition-transform group-hover:-translate-x-0.5" />
@@ -141,7 +141,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<Pa
       </nav>
 
       <div className="frame pb-20">
-        <ArrowLink href={`/contact?type=${project.category}`} variant="outline">
+        <ArrowLink href={`/?type=${project.category}#contact`} variant="outline">
           詢問類似工程
         </ArrowLink>
       </div>

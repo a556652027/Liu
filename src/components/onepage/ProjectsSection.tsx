@@ -1,17 +1,13 @@
-import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ProjectGallery } from "@/components/projects/ProjectGallery";
 import { Pending } from "@/components/ui/Pending";
 
-export const metadata: Metadata = {
-  title: "工程實績",
-  description: "亞鉅工程實績展示（目前為示範案例）。",
-};
-
-export default function ProjectsPage() {
+/** 單頁式網站：工程實績（原 /projects；各案例內頁仍為 /projects/[slug]） */
+export function ProjectsSection() {
   return (
-    <>
+    <div id="projects">
       <PageHeader
+        as="h2"
         index="P"
         en="Projects"
         title="工程實績"
@@ -24,6 +20,6 @@ export default function ProjectsPage() {
         }
       />
       <ProjectGallery />
-    </>
+    </div>
   );
 }

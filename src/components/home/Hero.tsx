@@ -32,10 +32,10 @@ export function Hero() {
               鋁格柵、鋁包板、白鐵與玻璃欄杆、採光罩、廠房夾層及金屬加工——從圖面確認、加工製作到現場安裝。
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <ArrowLink href="/contact" variant="solid">
+              <ArrowLink href="/#contact" variant="solid">
                 工程詢價
               </ArrowLink>
-              <ArrowLink href="/services">服務項目</ArrowLink>
+              <ArrowLink href="/#services">服務項目</ArrowLink>
             </div>
           </div>
 

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Photo } from "@/components/ui/Photo";
@@ -8,11 +7,6 @@ import { ArrowLink } from "@/components/ui/ArrowLink";
 import { ProcessTimeline } from "@/components/interactive/ProcessTimeline";
 import { businessScope, site } from "@/content/site";
 import { services } from "@/content/services";
-
-export const metadata: Metadata = {
-  title: "關於亞鉅",
-  description: `${site.nameZh}：公司介紹、企業理念、業務能力與加工施工流程。`,
-};
 
 const principles = [
   {
@@ -32,10 +26,12 @@ const principles = [
   },
 ];
 
-export default function AboutPage() {
+/** 單頁式網站：關於亞鉅（原 /about） */
+export function AboutSection() {
   return (
-    <>
+    <div id="about">
       <PageHeader
+        as="h2"
         index="A"
         en="About"
         title={
@@ -51,7 +47,6 @@ export default function AboutPage() {
         <Reveal>
           <Photo
             id="aluminumFins"
-            priority
             sizes="100vw"
             className="aspect-[4/5] bleed-l bleed-r sm:aspect-[16/9] lg:aspect-[21/9]"
             position="50% 40%"
@@ -182,7 +177,7 @@ export default function AboutPage() {
             </div>
 
             <div className="mt-12">
-              <ArrowLink href="/services">查看服務項目</ArrowLink>
+              <ArrowLink href="/#services">查看服務項目</ArrowLink>
             </div>
           </div>
         </div>
@@ -237,6 +232,6 @@ export default function AboutPage() {
           </figure>
         </div>
       </section>
-    </>
+    </div>
   );
 }

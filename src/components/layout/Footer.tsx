@@ -43,7 +43,7 @@ export function Footer() {
             <ul className="space-y-3 text-[0.9375rem]">
               {services.map((s) => (
                 <li key={s.slug}>
-                  <Link href={`/services#${s.slug}`} className="link-line pb-0.5 text-paper/85 hover:text-paper">
+                  <Link href={`/#${s.slug}`} className="link-line pb-0.5 text-paper/85 hover:text-paper">
                     {s.zh}
                   </Link>
                 </li>
@@ -72,7 +72,7 @@ export function Footer() {
 
         <div className="mt-20 flex flex-col gap-6 border-t border-line-inverse pt-8 md:flex-row md:items-end md:justify-between">
           <Link
-            href="/contact"
+            href="/#contact"
             className="group inline-flex items-center gap-4 text-[clamp(1.75rem,1.2rem+2vw,2.75rem)] font-medium tracking-[0.04em]"
           >
             工程詢價

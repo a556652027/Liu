@@ -3,6 +3,7 @@ import { Inter, Noto_Sans_TC } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { WeldingSparks } from "@/components/interactive/WeldingSparks";
+import { SmoothScroll } from "@/components/interactive/SmoothScroll";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <WeldingSparks />
+        <SmoothScroll />
       </body>
     </html>
   );

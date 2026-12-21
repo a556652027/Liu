@@ -129,10 +129,10 @@ export const expertise: {
   href: string;
   image: MediaKey;
 }[] = [
-  { en: "Aluminum Cladding", zh: "鋁包板", note: "外牆、柱體、雨遮包覆", href: "/services#aluminum-cladding", image: "claddingPanelWall" },
-  { en: "Aluminum Louvers", zh: "鋁格柵", note: "立面遮陽與設備遮蔽", href: "/services#aluminum-louvers", image: "louverDiagonal" },
-  { en: "Metal Fabrication", zh: "金屬加工", note: "鋼材二次加工、構件製造、電焊", href: "/services#metal-fabrication", image: "fabGrinding" },
-  { en: "Stainless Steel Railings", zh: "白鐵欄杆", note: "樓梯、陽台、走道欄杆與扶手", href: "/services#metal-railings", image: "railingDetail" },
-  { en: "Glass Railings", zh: "玻璃欄杆", note: "玻璃欄杆組裝與安裝", href: "/services#glass-railings", image: "glassAtrium" },
-  { en: "Industrial Metalwork", zh: "廠房金屬工程", note: "採光罩、廠房夾層、彩色浪板", href: "/services#mezzanine", image: "skylightArched" },
+  { en: "Aluminum Cladding", zh: "鋁包板", note: "外牆、柱體、雨遮包覆", href: "/#aluminum-cladding", image: "claddingPanelWall" },
+  { en: "Aluminum Louvers", zh: "鋁格柵", note: "立面遮陽與設備遮蔽", href: "/#aluminum-louvers", image: "louverDiagonal" },
+  { en: "Metal Fabrication", zh: "金屬加工", note: "鋼材二次加工、構件製造、電焊", href: "/#metal-fabrication", image: "fabGrinding" },
+  { en: "Stainless Steel Railings", zh: "白鐵欄杆", note: "樓梯、陽台、走道欄杆與扶手", href: "/#metal-railings", image: "railingDetail" },
+  { en: "Glass Railings", zh: "玻璃欄杆", note: "玻璃欄杆組裝與安裝", href: "/#glass-railings", image: "glassAtrium" },
+  { en: "Industrial Metalwork", zh: "廠房金屬工程", note: "採光罩、廠房夾層、彩色浪板", href: "/#mezzanine", image: "skylightArched" },
 ];

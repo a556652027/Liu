@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ServiceIndex } from "@/components/services/ServiceIndex";
 import { ServiceBlock } from "@/components/services/ServiceBlock";
@@ -6,15 +5,12 @@ import { ArrowLink } from "@/components/ui/ArrowLink";
 import { Pending } from "@/components/ui/Pending";
 import { services } from "@/content/services";
 
-export const metadata: Metadata = {
-  title: "服務項目",
-  description: "鋁包板、鋁格柵、金屬欄杆、玻璃欄杆、金屬加工、採光罩、廠房夾層與彩色浪板工程。",
-};
-
-export default function ServicesPage() {
+/** 單頁式網站：服務項目（原 /services） */
+export function ServicesSection() {
   return (
-    <>
+    <div id="services">
       <PageHeader
+        as="h2"
         index="S"
         en="Services"
         title="服務項目"
@@ -40,11 +36,11 @@ export default function ServicesPage() {
               直接描述需求與現場狀況，或上傳圖面與照片，我們會協助判斷施工方式。
             </p>
           </div>
-          <ArrowLink href="/contact" variant="solid" inverse>
+          <ArrowLink href="/#contact" variant="solid" inverse>
             工程詢價
           </ArrowLink>
         </div>
       </section>
-    </>
+    </div>
   );
 }

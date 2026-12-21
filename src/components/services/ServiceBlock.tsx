@@ -53,7 +53,7 @@ export function ServiceBlock({ service, index }: { service: Service; index: numb
   );
 
   const cta = (
-    <ArrowLink href={`/contact?type=${service.slug}`} variant="outline">
+    <ArrowLink href={`/?type=${service.slug}#contact`} variant="outline">
       {service.zh}詢價
     </ArrowLink>
   );

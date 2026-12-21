@@ -10,7 +10,7 @@ export default function NotFound() {
         <ArrowLink href="/" variant="solid">
           回到首頁
         </ArrowLink>
-        <ArrowLink href="/projects">工程實績</ArrowLink>
+        <ArrowLink href="/#projects">工程實績</ArrowLink>
       </div>
     </section>
   );
