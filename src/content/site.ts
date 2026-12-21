@@ -37,8 +37,6 @@ export const site = {
     founded: "2024 年 8 月" as string | null,
     /** 登記資料：統一編號 */
     taxId: "00038473" as string | null,
-    /** 登記資料：代表人姓名 */
-    representative: "蘇孝庭" as string | null,
     /** 登記資料：資本總額 5,000,000 元 */
     capital: "新臺幣 500 萬元" as string | null,
     workshopArea: null as string | null,

@@ -96,7 +96,6 @@ export default function AboutPage() {
                 ["英文識別", `${site.nameEn}（暫定）`],
                 ["成立時間", site.company.founded],
                 ["統一編號", site.company.taxId],
-                ["代表人", site.company.representative],
                 ["資本額", site.company.capital],
                 ["公司地址", site.contact.address],
                 ["廠房地址", site.contact.workshopAddress],
