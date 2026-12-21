@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens
+   ------------------------------------------------------------------ */
+@theme inline {
+  --font-sans: var(--font-inter), var(--font-noto-tc), "Helvetica Neue", Helvetica, Arial, "PingFang TC",
+    "Microsoft JhengHei", sans-serif;
+}
+
+@theme {
+  --color-paper: #e9e7e1;
+  --color-stone: #d8d6d0;
+  --color-graphite: #242725;
+  --color-ink: #222522;
+  --color-mute: #777873;
+  /* 長段次要文字用：在 paper 背景上維持可讀對比 */
+  --color-mute-strong: #5b5c57;
+  --color-accent: #a65f3f;
+  --color-line: rgb(34 37 34 / 0.16);
+  --color-line-strong: rgb(34 37 34 / 0.32);
+  --color-line-inverse: rgb(233 231 225 / 0.18);
+
+  --ease-arch: cubic-bezier(0.65, 0.05, 0.2, 1);
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.1, 1);
+
+  --breakpoint-xs: 30rem;
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    font-size: 1rem;
+    line-height: 1.75;
+    font-feature-settings: "kern";
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  img {
+    user-select: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Layout & type utilities
+   ------------------------------------------------------------------ */
+@utility frame {
+  width: 100%;
+  max-width: 1680px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4.2vw, 4.5rem);
+}
+
+/* 與 frame 的左右留白相同，用於圖片出血至畫面邊緣 */
+@utility bleed-r {
+  margin-right: calc(-1 * clamp(1.25rem, 4.2vw, 4.5rem));
+}
+@utility bleed-l {
+  margin-left: calc(-1 * clamp(1.25rem, 4.2vw, 4.5rem));
+}
+
+@utility grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1rem, 1.6vw, 1.5rem);
+}
+
+/* 小型標籤（區塊編號、欄位名稱） */
+@utility label {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  color: var(--color-mute);
+}
+
+/* 英文大標 */
+@utility display {
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.86;
+}
+
+/* 中文區塊標題 */
+@utility heading {
+  font-weight: 500;
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 3rem);
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+@utility lead {
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  line-height: 1.85;
+  color: var(--color-mute-strong);
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* ------------------------------------------------------------------
+   B. Architectural image reveal
+   只在 JS 可用時（html.js）才預先遮罩，避免無 JS 時圖片消失
+   ------------------------------------------------------------------ */
+.js .reveal {
+  position: relative;
+}
+/* 覆蓋層向下收合：不對元素本身做 clip-path，
+   避免 IntersectionObserver 與圖片 lazy-load 將其視為不可見 */
+.js .reveal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--reveal-bg, var(--color-paper));
+  transform-origin: 50% 100%;
+  transition: transform 1.15s var(--ease-arch) var(--reveal-delay, 0ms);
+  pointer-events: none;
+}
+.js .reveal img {
+  transform: scale(1.05);
+  transition: transform 1.6s var(--ease-soft) var(--reveal-delay, 0ms);
+}
+.js .reveal.is-shown::after {
+  transform: scaleY(0);
+}
+.js .reveal.is-shown img {
+  transform: none;
+}
+
+/* ------------------------------------------------------------------
+   C. Interactive project gallery
+   放大作用在 .zoom 內層，與 .reveal 的 img 變形互不衝突
+   ------------------------------------------------------------------ */
+.zoom {
+  transition: transform 0.9s var(--ease-soft);
+}
+.group:hover .zoom,
+.group:focus-visible .zoom {
+  transform: scale(1.035);
+}
+
+/* ------------------------------------------------------------------
+   D. Process timeline
+   ------------------------------------------------------------------ */
+.js .step {
+  opacity: 0.28;
+  transition: opacity 0.6s var(--ease-soft);
+}
+.js .step.is-active {
+  opacity: 1;
+}
+.js .step .step-dot {
+  background: var(--color-paper);
+  transition: background-color 0.4s var(--ease-soft), border-color 0.4s var(--ease-soft);
+}
+.js .step.is-active .step-dot {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* 連結底線 */
+.link-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.45s var(--ease-soft);
+}
+.link-line:hover,
+.link-line:focus-visible,
+.link-line[aria-current="page"] {
+  background-size: 100% 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js .reveal::after {
+    display: none;
+  }
+  .js .reveal img {
+    transform: none;
+  }
+  .js .step {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

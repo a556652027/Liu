@@ -1,0 +1,35 @@
+import { SectionLabel } from "./SectionLabel";
+
+/** 內頁標頭：不對稱排版，大標在左、導言在右下 */
+export function PageHeader({
+  index,
+  en,
+  title,
+  lead,
+  aside,
+}: {
+  index: string;
+  en: string;
+  title: React.ReactNode;
+  lead?: React.ReactNode;
+  aside?: React.ReactNode;
+}) {
+  return (
+    <header className="frame pt-28 pb-14 md:pt-36 md:pb-20 lg:pt-44 lg:pb-24">
+      <div className="grid-12 gap-y-8">
+        <SectionLabel index={index} className="col-span-12">
+          {en}
+        </SectionLabel>
+        <h1 className="col-span-12 text-[clamp(2.5rem,1.6rem+4.2vw,5.5rem)] leading-[1.12] font-medium tracking-[0.01em] text-balance lg:col-span-8">
+          {title}
+        </h1>
+        {lead && (
+          <div className="col-span-12 md:col-span-8 md:col-start-5 lg:col-span-5 lg:col-start-8">
+            <p className="lead">{lead}</p>
+            {aside && <div className="mt-6">{aside}</div>}
+          </div>
+        )}
+      </div>
+    </header>
+  );
+}
