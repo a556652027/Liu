@@ -20,7 +20,8 @@ type Spark = {
   size: number;
 };
 
-const WIDTH = 140; // 畫布寬度（CSS px），火花往左噴的範圍
+const MAX_WIDTH = 140; // 畫布寬度上限（CSS px），火花往左噴的範圍
+const MOBILE_RATIO = 0.22; // 手機上最多佔畫面寬度的比例，避免火花蓋住內文
 const MAX_SPARKS = 160;
 const GRAVITY = 0.0016; // px / ms²
 const GLOW_FADE_MS = 320; // 停止捲動後火光淡出時間
@@ -45,13 +46,21 @@ export function WeldingSparks() {
     let lastScrollAt = -Infinity;
     let emitY = 0;
     let height = 0;
-    let dpr = 1;
+    let width = 0;
+    let dpr = 0;
 
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      height = document.documentElement.clientHeight;
-      canvas.width = Math.round(WIDTH * dpr);
+      const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+      const nextHeight = Math.max(document.documentElement.clientHeight, window.innerHeight);
+      const nextWidth = Math.min(MAX_WIDTH, Math.round(document.documentElement.clientWidth * MOBILE_RATIO));
+      // 手機捲動時網址列收合會不斷觸發 resize：高度只增不減，避免一直重設畫布造成火花閃爍
+      if (nextWidth === width && nextDpr === dpr && nextHeight <= height) return;
+      dpr = nextDpr;
+      height = nextHeight;
+      width = nextWidth;
+      canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
+      canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
@@ -74,7 +83,7 @@ export function WeldingSparks() {
         // 主要往左噴，帶一點上下散射；往下捲時偏向往上彈
         const angle = Math.PI + (Math.random() - 0.5) * 1.6;
         sparks.push({
-          x: WIDTH - 2,
+          x: width - 2,
           y: emitY + (Math.random() - 0.5) * 6,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed - (down ? 0.12 : 0) - Math.random() * 0.1,
@@ -88,7 +97,7 @@ export function WeldingSparks() {
     const draw = (now: number) => {
       const dt = Math.min(48, last ? now - last : 16);
       last = now;
-      ctx.clearRect(0, 0, WIDTH, height);
+      ctx.clearRect(0, 0, width, height);
       ctx.globalCompositeOperation = "lighter";
 
       // 焊接火光：藍白核心 + 橘色外暈，隨機閃爍
@@ -96,14 +105,14 @@ export function WeldingSparks() {
       if (since < GLOW_FADE_MS) {
         const a = (1 - since / GLOW_FADE_MS) * (0.75 + Math.random() * 0.25);
         const r = 20 + Math.random() * 10;
-        const g = ctx.createRadialGradient(WIDTH, emitY, 0, WIDTH, emitY, r);
+        const g = ctx.createRadialGradient(width, emitY, 0, width, emitY, r);
         g.addColorStop(0, `rgba(255,255,255,${a})`);
         g.addColorStop(0.25, `rgba(170,215,255,${a * 0.9})`);
         g.addColorStop(0.55, `rgba(255,150,60,${a * 0.45})`);
         g.addColorStop(1, "rgba(255,90,20,0)");
         ctx.fillStyle = g;
         ctx.beginPath();
-        ctx.arc(WIDTH, emitY, r, 0, Math.PI * 2);
+        ctx.arc(width, emitY, r, 0, Math.PI * 2);
         ctx.fill();
       }
 
@@ -144,7 +153,7 @@ export function WeldingSparks() {
       } else {
         raf = 0;
         last = 0;
-        ctx.clearRect(0, 0, WIDTH, height);
+        ctx.clearRect(0, 0, width, height);
       }
     };
 
@@ -172,8 +181,8 @@ export function WeldingSparks() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed top-0 right-0 z-[55] motion-reduce:hidden forced-colors:hidden"
-      style={{ width: WIDTH }}
+      className="pointer-events-none fixed top-0 right-0 z-[45] motion-reduce:hidden forced-colors:hidden"
+      style={{ width: MAX_WIDTH }}
     />
   );
 }
