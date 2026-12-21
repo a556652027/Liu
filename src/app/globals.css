@@ -112,6 +112,20 @@ html::-webkit-scrollbar-corner {
   background: #161817;
 }
 
+/* Windows 高對比（forced-colors）：漸層會被移除而讓滑塊消失，改用系統色確保可見 */
+@media (forced-colors: active) {
+  html::-webkit-scrollbar-track,
+  html::-webkit-scrollbar-corner {
+    background: Canvas;
+  }
+  html::-webkit-scrollbar-thumb,
+  html::-webkit-scrollbar-thumb:hover,
+  html::-webkit-scrollbar-thumb:active {
+    background: CanvasText;
+    box-shadow: none;
+  }
+}
+
 /* Firefox：只支援單色，以橘色熔光滑塊 + 深色軌道呈現 */
 @supports not selector(::-webkit-scrollbar) {
   html {
